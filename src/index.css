@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-pine-950: #0b1f19;
+  --color-pine-900: #10291f;
+  --color-pine-800: #1b3d30;
+  --color-cream: #f6efe1;
+  --color-cream-muted: #b9c2b6;
+  --color-paper: #f3ead8;
+  --color-berry: #b8382a;
+  --color-berry-dark: #9a2d21;
+  --color-berry-light: #f0907f;
+  --color-gold: #d9b26a;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-pine-950 font-sans text-cream antialiased;
+    /* Warm glow from above plus a faint, static snowfall texture */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgb(217 178 106 / 0.14), transparent 70%),
+      radial-gradient(circle at 20% 30%, rgb(246 239 225 / 0.07) 1px, transparent 1.5px),
+      radial-gradient(circle at 70% 60%, rgb(246 239 225 / 0.05) 1px, transparent 1.5px);
+    background-size:
+      100% 100%,
+      120px 120px,
+      90px 90px;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex h-14 w-full max-w-xs items-center justify-center rounded-full bg-berry px-8 text-base font-medium text-cream shadow-lg shadow-black/20 transition-[background-color,transform] duration-200 hover:bg-berry-dark active:scale-[0.98] disabled:cursor-wait disabled:opacity-70;
+  }
+
+  .btn-secondary {
+    @apply inline-flex h-12 items-center justify-center rounded-full border border-cream/25 px-6 text-sm font-medium text-cream transition-colors hover:bg-cream/10;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-pine-950;
+  }
+
+  /* --- Gift tag flip --- */
+  .tag-scene {
+    perspective: 1400px;
+  }
+
+  .tag {
+    transform-style: preserve-3d;
+    transition: transform 1000ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .tag.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .tag-face {
+    @apply bg-paper shadow-2xl shadow-black/40;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    /* Classic tag silhouette: clipped top corners */
+    clip-path: polygon(22% 0, 78% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
+    border-radius: 0 0 1rem 1rem;
+  }
+
+  .tag-back {
+    transform: rotateY(180deg);
+  }
+
+  .reveal-content {
+    animation: name-in 900ms 450ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .sparkle {
+    @apply absolute h-1.5 w-1.5 rounded-full bg-gold;
+    box-shadow: 0 0 10px 2px rgb(217 178 106 / 0.6);
+    animation: sparkle 1400ms ease-out both;
+  }
+
+  .fade-in {
+    animation: fade-in 600ms ease-out both;
+  }
+}
+
+@keyframes name-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4) translateY(-10px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag {
+    transition: none;
+  }
+
+  .reveal-content,
+  .fade-in {
+    animation: fade-in 300ms ease-out both;
+  }
+
+  .sparkle {
+    display: none;
+  }
+}
