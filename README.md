@@ -30,9 +30,12 @@ SQL Editor (Owner) ──▶ admin.draw(base_url) / admin.reissue_link(...)
 ### 2. Vercel
 
 1. Repository in Vercel importieren (Framework: Vite, wird erkannt).
-2. Environment Variables setzen (Werte aus Supabase → Project Settings → API):
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`: der **anon**- bzw. **publishable**-Key, _niemals_ der `service_role`-/Secret-Key
+2. Supabase verbinden – entweder:
+   - **Vercel-Integration** (Storage → Supabase): setzt `SUPABASE_URL` und `SUPABASE_PUBLISHABLE_KEY` automatisch, nichts weiter zu tun; oder
+   - manuell `VITE_SUPABASE_URL` und `VITE_SUPABASE_ANON_KEY` setzen (Supabase → Project Settings → API).
+
+   Es wird nur der öffentliche Publishable-/Anon-Key ins Frontend übernommen, nie der `service_role`-/Secret-Key. Fehlt die Konfiguration, bricht der Build mit einer klaren Fehlermeldung ab.
+
 3. Deployen und die finale URL notieren, z. B. `https://wichteln.vercel.app`.
 
 ### 3. Auslosen (einmalig)
